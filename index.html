@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9f2">
-<title>HHX v1.25</title>
+<title>HHX v1.26</title>
 <style>
 :root{--bg:#fff9f2;--surface:#fff;--text:#2e302d;--secondary:#778078;--line:#ebe4db;--brand:#e87532;--brand-soft:#fff0e2;--food:#e87532;--food-soft:#fff0e2;--green:#4b9b70;--blue:#5795c3;--shadow:0 16px 48px #633e1b12}
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -247,7 +247,7 @@
 <div class="section manage-panel" data-manage-panel="archive"><div class="row between"><h2 class="section-title">用餐记录</h2><span id="archiveCount"></span></div><div class="archive-filter"><input id="archiveFrom" type="date" aria-label="开始日期"><input id="archiveTo" type="date" aria-label="结束日期"><input id="archiveSearch" type="search" placeholder="搜索商圈、店名、菜系" aria-label="搜索商圈、店名、菜系"><button class="mini-icon" id="archiveClear" aria-label="清空查询">×</button></div><div class="data-table-wrap"><table class="data-table"><thead><tr><th>序号</th><th>日期</th><th>饭店</th><th>菜系</th><th>金额</th><th>编辑</th></tr></thead><tbody id="archiveRows"></tbody></table></div><div class="manager-pager" id="archivePager"></div></div>
 <div class="section manage-panel" id="backupSection" data-manage-panel="backups" hidden><div class="row between"><div><h2 class="section-title">备份管理</h2><small id="backupCount"></small></div><div class="backup-toolbar"><button class="mini-icon" id="refreshBackups" aria-label="刷新备份"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 14-2l1 1M19 15a8 8 0 0 1-14 2l-1-1"/></svg></button><button class="mini-icon" id="createBackup" aria-label="创建备份">＋</button><button class="mini-icon" id="backupSelectMode" aria-label="选择备份">☑</button></div><div class="backup-selection" id="backupSelectionTools" hidden><label><input type="checkbox" id="selectAllBackups"> 全选</label><button class="mini-icon" id="backupCancel" aria-label="取消选择">×</button><button class="backup-delete" id="delete" aria-label="删除所选备份"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>备份日期</th><th>类型</th><th>操作</th></tr></thead><tbody id="backupList"></tbody></table></div><div class="manager-pager" id="backupPager"></div></div>
 <div class="section manage-panel" data-manage-panel="logs" hidden><div class="row between"><div><h2 class="section-title">操作日志</h2><small id="logCount"></small></div><button class="mini-icon" id="refreshLogs" aria-label="刷新日志"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 14-2l1 1M19 15a8 8 0 0 1-14 2l-1-1"/></svg></button></div><div class="log-filters"><label>月份<input id="logMonth" type="month"></label><label>模块<select id="logModule"><option value="">全部</option><option>记录</option><option>饭店</option><option>商圈</option><option>备份</option><option>用户</option></select></label><label>结果<select id="logResult"><option value="">全部</option><option>完成</option><option>失败</option><option>待处理</option></select></label></div><input class="manage-search" id="logSearch" type="search" placeholder="关键词" aria-label="搜索日志"><details class="log-range"><summary>按日期进一步筛选</summary><div class="archive-filter"><label>开始<input id="logFrom" type="date"></label><label>结束<input id="logTo" type="date"></label></div></details><div id="logList"></div><div class="manager-pager" id="logPager"></div></div>
-<div class="section manage-panel" data-manage-panel="account" hidden><div class="row between"><div><h2 class="section-title">用户管理</h2><small id="manageCurrentUser"></small></div><button class="mini-icon" id="addUser" aria-label="新增用户">＋</button></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>用户</th><th>状态</th><th>操作</th></tr></thead><tbody id="userRows"></tbody></table></div><div id="userEditor" class="data-detail" hidden><label>用户名<input id="userNameInput" maxlength="30" autocomplete="off"></label><div class="user-edit-actions"><button class="detail-save" id="saveUser">保存</button><button class="mini-icon" id="cancelUser" aria-label="取消">×</button></div></div></div></div><footer class="version-footer">HHX · v1.25</footer>
+<div class="section manage-panel" data-manage-panel="account" hidden><div class="row between"><div><h2 class="section-title">用户管理</h2><small id="manageCurrentUser"></small></div><button class="mini-icon" id="addUser" aria-label="新增用户">＋</button></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>用户</th><th>状态</th><th>操作</th></tr></thead><tbody id="userRows"></tbody></table></div><div id="userEditor" class="data-detail" hidden><label>用户名<input id="userNameInput" maxlength="30" autocomplete="off"></label><div class="user-edit-actions"><button class="detail-save" id="saveUser">保存</button><button class="mini-icon" id="cancelUser" aria-label="取消">×</button></div></div></div></div><footer class="version-footer">HHX · v1.26</footer>
 <dialog id="backupPreview" class="receipt-dialog"><div class="receipt-dialog-head"><strong>备份内容</strong><button class="mini-icon" id="closeBackupPreview" aria-label="关闭">×</button></div><div id="backupIdentity" class="backup-identity"></div><div id="backupOverview" class="backup-overview"></div><div class="data-table-wrap"><table class="manager-table"><thead><tr><th>日期</th><th>饭店</th><th>金额</th></tr></thead><tbody id="backupContents"></tbody></table></div><div class="manager-pager" id="backupContentsPager"></div><div class="preview-actions"><button class="detail-save" id="restoreBackup">恢复备份</button></div></dialog></section>
   </div>
   <nav class="bottom-nav" aria-label="主导航">
@@ -263,7 +263,7 @@
 </main>
 <script>
 document.querySelectorAll(".tab-buttons button").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tab-buttons button").forEach(item=>item.classList.toggle("active",item===button));document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));}));
-const APP_VERSION="v1.25";
+const APP_VERSION="v1.26";
 let activeUser="hanhan";const users=["hanhan","xiaoxiao"];
 const voucherCheckin=document.getElementById("voucherCheckin");voucherCheckin.addEventListener("click",()=>{const active=voucherCheckin.getAttribute("aria-checked")!=="true";voucherCheckin.setAttribute("aria-checked",String(active));voucherCheckin.classList.toggle("active",active);});
 document.getElementById("userToggle").addEventListener("click",()=>{activeUser=users[(users.indexOf(activeUser)+1)%users.length];refreshCurrentUser();});
@@ -469,7 +469,23 @@ function toggleMapSettings(){const isOsm=document.getElementById("mapProvider").
 document.getElementById("mapProvider").addEventListener("change",toggleMapSettings);document.getElementById("mapSettings").addEventListener("click",()=>{mapPending=null;document.getElementById("mapProvider").value=mapProvider;toggleMapSettings();document.getElementById("mapKeyDialog").showModal();});document.getElementById("mapKeyClose").addEventListener("click",()=>{mapPending=null;document.getElementById("mapKeyDialog").close();});
 function destroyMaps(){mapGeneration++;searchGeneration++;if(pickerMap){if(mapProvider==="osm")pickerMap.remove();else pickerMap.destroy();}if(calendarMap){if(mapProvider==="osm")calendarMap.remove();else calendarMap.destroy();}pickerMap=null;pickerMarker=null;calendarMap=null;calendarMarkers=[];document.getElementById("pickerMap").replaceChildren();document.getElementById("calendarMap").replaceChildren();}
 function ensureLeaflet(){if(mapNeedsWebOrigin())return Promise.reject(new Error("请通过 HTTPS 网站打开此页面，本地文件无法提供地图服务所需的来源"));if(window.L)return Promise.resolve();if(leafletPromise)return leafletPromise;leafletPromise=new Promise((resolve,reject)=>{if(mapNeedsWebOrigin()){reject(new Error("请通过 HTTPS 网站打开此页面，本地文件无法提供地图服务所需的来源"));return;}if(!document.getElementById("leafletStyles")){const link=document.createElement("link");link.id="leafletStyles";link.rel="stylesheet";link.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(link);}const script=document.createElement("script");script.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";const timer=setTimeout(()=>{script.remove();reject(new Error("地图加载超时，请检查网络"));},15000);script.onload=()=>{clearTimeout(timer);if(window.L)resolve();else reject(new Error("地图组件加载失败"));};script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error("地图组件加载失败，请检查网络"));};document.head.appendChild(script);}).catch(error=>{leafletPromise=null;throw error;});return leafletPromise;}
-function loadAmap(key,secret,serviceHost=""){return new Promise((resolve,reject)=>{if(amapReady){resolve();return;}window._AMapSecurityConfig=serviceHost?{serviceHost}:{securityJsCode:secret};const script=document.createElement("script"),timer=setTimeout(()=>{script.remove();reject(new Error("高德地图加载超时，请检查网络"));},15000);script.src="https://webapi.amap.com/maps?v=2.0&key="+encodeURIComponent(key);script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error("高德地图脚本加载失败，请检查网络"));};script.onload=()=>{if(!window.AMap){clearTimeout(timer);reject(new Error("高德地图初始化失败，请检查网络和域名限制"));return;}try{AMap.plugin(["AMap.PlaceSearch","AMap.AutoComplete"],()=>{clearTimeout(timer);amapReady=true;resolve();});}catch(error){clearTimeout(timer);reject(error);}};document.head.appendChild(script);});}
+let amapCallbackIndex=0;
+function loadAmap(key,secret,serviceHost=""){
+ return new Promise((resolve,reject)=>{
+  if(amapReady){resolve();return;}
+  window._AMapSecurityConfig=serviceHost?{serviceHost}:{securityJsCode:secret};
+  const callbackName="__hhxAmapReady"+(++amapCallbackIndex),script=document.createElement("script");
+  let finished=false;
+  const done=error=>{if(finished)return;finished=true;clearTimeout(timer);delete window[callbackName];script.onerror=null;if(error){script.remove();reject(error);}else resolve();};
+  const timer=setTimeout(()=>done(new Error("高德地图加载超时，请检查服务访问")),30000);
+  window[callbackName]=()=>{
+   if(!window.AMap){done(new Error("高德地图初始化失败"));return;}
+   try{AMap.plugin(["AMap.PlaceSearch","AMap.AutoComplete"],()=>{amapReady=true;done();});}catch(error){done(error);}
+  };
+  const url=new URL("https://webapi.amap.com/maps");url.searchParams.set("v","2.0");url.searchParams.set("key",key);url.searchParams.set("callback",callbackName);
+  script.src=url.toString();script.onerror=()=>done(new Error("高德地图脚本加载失败"));document.head.appendChild(script);
+ });
+}
 document.getElementById("amapImportFile").addEventListener("change",async event=>{
  const input=event.currentTarget,file=input.files?.[0],status=document.getElementById("mapKeyStatus");
  if(!file)return;
@@ -531,14 +547,10 @@ function pointFromAmap(p){const loc=p.location;return {name:String(p.name||""),a
 }));
 document.addEventListener("click",event=>{["mall","shop"].forEach(kind=>{const list=document.getElementById(kind+"Suggestions");if(!list.contains(event.target)&&event.target!==document.getElementById(kind))list.hidden=true;});});
 document.getElementById("clearAmapCredentials").addEventListener("click",()=>{localStorage.removeItem("hhx_amap_credentials");location.reload();});
-const amapProxyOrigin="https://hhx-map-service.nianxiao0807116159.chatgpt.site";
 async function autoConnectAmap(){
  const indicator=document.getElementById("mapConnection");indicator.textContent="高德地图 · 连接中";
  try{
-  const response=await fetch(amapProxyOrigin+"/config",{mode:"cors"});
-  if(!response.ok)throw new Error("地图服务暂不可用");
-  const config=await response.json();if(typeof config.key!=="string"||!config.key)throw new Error("地图服务未配置");
-  await loadAmap(config.key,"",amapProxyOrigin+"/_AMapService");destroyMaps();mapProvider="amap";indicator.textContent="高德地图";
+  await loadAmap("75f16999f6e9506851769b428f35073b","8e65e83385c90806e4357355f2e1fa6a");destroyMaps();mapProvider="amap";indicator.textContent="高德地图";
   if(document.getElementById("calendar").classList.contains("active"))updateCalendarMap();return true;
  }catch(error){indicator.textContent="高德地图 · 连接失败";document.getElementById("mapKeyStatus").textContent=mapError(error);if(document.getElementById("calendar").classList.contains("active"))updateCalendarMap();return false;}
 }
